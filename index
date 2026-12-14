@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>किराणा मित्र - सर्वसमावेशक प्लॅटफॉर्म</title>
+    <style>
+        :root {
+            --primary: #1a5276;
+            --secondary: #27ae60;
+            --admin: #e67e22;
+            --light: #f0f4f8;
+            --dark: #333;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: var(--light);
+            color: var(--dark);
+        }
+
+        header {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.5rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .login-btns button {
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            color: var(--white);
+            transition: opacity 0.3s;
+        }
+
+        .btn-user { background-color: var(--secondary); }
+        .btn-vendor { background-color: var(--primary); border: 1px solid var(--white); }
+        .btn-admin { background-color: var(--admin); }
+
+        .login-btns button:hover {
+            opacity: 0.9;
+        }
+
+        .container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .card {
+            background-color: var(--white);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        th, td {
+            padding: 0.8rem;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        th {
+            background-color: #f8f9f9;
+            color: var(--primary);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button.btn-submit {
+            background-color: var(--primary);
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #ccc;
+            padding-bottom: 0.5rem;
+        }
+
+        .tabs span {
+            cursor: pointer;
+            font-weight: bold;
+            color: #666;
+            padding-bottom: 0.5rem;
+        }
+
+        .tabs span.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .bottom-pop {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background-color: rgba(33, 43, 54, 0.95);
+            color: var(--white);
+            padding: 1rem 2rem;
+            box-sizing: border-box;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .bottom-pop button {
+            background-color: var(--secondary);
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        ul#shoppingList {
+            list-style: none;
+            padding: 0;
+        }
+
+        ul#shoppingList li {
+            background-color: #f8f9f9;
+            padding: 0.6rem;
+            margin-bottom: 0.4rem;
+            border-radius: 4px;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>किराणा मित्र</h1>
+    <nav>
+        <a onclick="switchTab('home')">मुख्य पान</a>
+        <a onclick="switchTab('compare')">भाव तुलना</a>
+        <a onclick="switchTab('list')">मासिक यादी</a>
+        <a onclick="switchTab('expense')">खर्च व बचत</a>
+        <a onclick="switchTab('admin')">बल्क अपडेट</a>
+    </nav>
+    <div class="login-btns">
+        <button class="btn-user" onclick="alert('ग्राहक लॉगिन पेज उघडेल')">ग्राहक लॉगिन</button>
+        <button class="btn-vendor" onclick="alert('दुकानदार लॉगिन पेज उघडेल')">दुकानदार लॉगिन</button>
+        <button class="btn-admin" onclick="alert('ॲडमिन लॉगिन पेज उघडेल')">ॲडमिन लॉगिन</button>
+    </div>
+</header>
+
+<div class="container">
+    <div class="tabs">
+        <span class="active" onclick="switchTab('home')">मुख्य डॅशबोर्ड</span>
+        <span onclick="switchTab('compare')">भाव तुलना व रेशन कोड</span>
+        <span onclick="switchTab('list')">मासिक यादी</span>
+        <span onclick="switchTab('expense')">खर्च व बचत</span>
+        <span onclick="switchTab('admin')">बल्क अपडेट</span>
+    </div>
+
+    <!-- Home Tab -->
+    <div id="home" class="tab-content active">
+        <div class="card">
+            <h2>थोडक्यात भाव तुलना (तेलाचा डबा - १५ किलो)</h2>
+            <table>
+                <tr><th>दुकानदार</th><th>दर (१५ किलो)</th><th>संपर्क</th></tr>
+                <tr><td>दुकान अ (अहुजा होलसेल)</td><td>₹२,२५०</td><td>९८१२३४५६७८</td></tr>
+                <tr><td>दुकान ब (अग्रवाल ट्रेडर्स)</td><td>₹२,३८०</td><td>९९८८७७६६५५</td></tr>
+                <tr><td>दुकान क (शर्मा ग्रोअर्स)</td><td>₹१,७५०</td><td>९१२३४५६७८९</td></tr>
+            </table>
+        </div>
+        <div class="card">
+            <h2>दुकानदारांचे संपर्क तपशील</h2>
+            <p><strong>दुकान अ:</strong> अहुजा होलसेल, मुख्य बाजार, संपर्क - ९८१२३४५६७८</p>
+            <p><strong>दुकान ब:</strong> अग्रवाल ट्रेडर्स, स्टेशन रोड, संपर्क - ९९८८७७६६५५</p>
+            <p><strong>दुकान क:</strong> शर्मा ग्रोअर्स, जुना बाजार, संपर्क - ९१२३४५६७८९</p>
+        </div>
+    </div>
+
+    <!-- Compare Tab -->
+    <div id="compare" class="tab-content">
+        <div class="card">
+            <h2>वस्तूंची तुलना व रेशन कोड</h2>
+            <table>
+                <tr><th>कोड</th><th>वस्तू</th><th>दुकान अ</th><th>दुकान ब</th><th>दुकान क</th></tr>
+                <tr><td>GR-101</td><td>शेंगदाणा तेल (१५ किलो)</td><td>₹२,२५०</td><td>₹२,३८०</td><td>₹१,७५०</td></tr>
+                <tr><td>GR-102</td><td>गहू (१ किलो)</td><td>₹३२</td><td>₹३५</td><td>₹३०</td></tr>
+                <tr><td>GR-103</td><td>तांदूळ (१ किलो)</td><td>₹५५</td><td>₹६०</td><td>₹५०</td></tr>
+                <tr><td>GR-104</td><td>साखर (१ किलो)</td><td>₹४०</td><td>₹४२</td><td>₹३८</td></tr>
+            </table>
+        </div>
+    </div>
+
+    <!-- List Tab -->
+    <div id="list" class="tab-content">
+        <div class="card">
+            <h2>तुमची मासिक खरेदी यादी</h2>
+            <div class="form-group">
+                <label>वस्तू निवडा:</label>
+                <select id="itemSelect">
+                    <option value="शेंगदाणा तेल">शेंगदाणा तेल</option>
+                    <option value="गहू">गहू</option>
+                    <option value="तांदूळ">तांदूळ</option>
+                    <option value="साखर">साखर</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>प्रमाण (किलो/नग):</label>
+                <input type="number" id="itemQty" value="1">
+            </div>
+            <button class="btn-submit" onclick="addItem()">यादीत जोडा</button>
+            
+            <h3>तुमची यादी</h3>
+            <ul id="shoppingList"></ul>
+            <button class="btn-submit" onclick="alert('महिन्याची यादी सेव्ह केली!')" style="margin-top: 1rem; background-color: var(--secondary);">यादी सेव्ह करा</button>
+        </div>
+    </div>
+
+    <!-- Expense Tab -->
+    <div id="expense" class="tab-content">
+        <div class="card">
+            <h2>खर्च व बचत ट्रॅकर</h2>
+            <p>मासिक खर्च: ₹५,५००</p>
+            <p>वार्षिक खर्च: ₹६६,०००</p>
+            <p style="color: var(--secondary); font-weight: bold;">एकूण बचत: ₹४,२०० (किमतीची तुलना करून योग्य दुकान निवडल्यामुळे)</p>
+        </div>
+    </div>
+
+    <!-- Admin/Bulk Update Tab -->
+    <div id="admin" class="tab-content">
+        <div class="card">
+            <h2>दुकानदार बल्क अपडेट</h2>
+            <p>खालील बॉक्समध्ये CSV फॉरमॅटमध्ये डेटा पेस्ट करा किंवा साठा अपडेट करा:</p>
+            <div class="form-group">
+                <textarea rows="6" placeholder="GR-101, 2200&#10;GR-102, 30"></textarea>
+            </div>
+            <button class="btn-submit" onclick="alert('सर्व दर यशस्वीरित्या अपडेट झाले आहेत!')">बल्क अपडेट करा</button>
+        </div>
+    </div>
+</div>
+
+<div class="bottom-pop">
+    <span>विशेष ऑफर: अहुजा होलसेलवर ₹५,००० च्या खरेदीवर ५% सूट! ऑफर ३१ ऑक्टोबरपर्यंत.</span>
+    <button onclick="this.parentElement.style.display='none'">बंद करा</button>
+</div>
+
+<script>
+    function switchTab(tabId) {
+        document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+        document.querySelectorAll('.tabs span').forEach(tab => tab.classList.remove('active'));
+        document.getElementById(tabId).classList.add('active');
+        event.currentTarget.classList.add('active');
+    }
+
+    function addItem() {
+        const item = document.getElementById('itemSelect').value;
+        const qty = document.getElementById('itemQty').value;
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${item}</span> <span>किमान ${qty} नग/किलो</span>`;
+        document.getElementById('shoppingList').appendChild(li);
+    }
+</script>
+
+</body>
+</html>
